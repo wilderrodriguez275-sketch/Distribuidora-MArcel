@@ -1,0 +1,237 @@
+{
+  "categorias": [
+    {
+      "nombre": "Cervezas",
+      "marcas": [
+        {
+          "nombre": "Poker",
+          "productos": [
+            {"nombre": "Cerveza Poker Lata", "presentacion": "330ml x24", "precio": 70000},
+            {"nombre": "Cerveza Poker Lata", "presentacion": "269ml x24", "precio": 50000},
+            {"nombre": "Cerveza Poker Retornable", "presentacion": "330ml x30", "precio": 69000},
+            {"nombre": "Cerveza Poker Litro", "presentacion": "1L x13", "precio": 65000}
+          ]
+        },
+        {
+          "nombre": "Águila",
+          "productos": [
+            {"nombre": "Águila Original Lata", "presentacion": "330ml x24", "precio": 70000},
+            {"nombre": "Águila Original Lata", "presentacion": "269ml x24", "precio": 55000},
+            {"nombre": "Águila Light Lata", "presentacion": "330ml x24", "precio": 70000},
+            {"nombre": "Águila Light Lata", "presentacion": "269ml x24", "precio": 50000},
+            {"nombre": "Águila Retornable", "presentacion": "330ml x30", "precio": 70000},
+            {"nombre": "Águila Light Retornable", "presentacion": "330ml x30", "precio": 72000},
+            {"nombre": "Águila Litro", "presentacion": "1L x13", "precio": 66000},
+            {"nombre": "Águila Light Litro", "presentacion": "1L x13", "precio": 66000}
+          ]
+        },
+        {
+          "nombre": "Costeña / Costeñita",
+          "productos": [
+            {"nombre": "Costeña Lata", "presentacion": "330ml x24", "precio": 63000},
+            {"nombre": "Costeña Lata", "presentacion": "269ml x24", "precio": 54000},
+            {"nombre": "Costeñita Botella", "presentacion": "175ml x38", "precio": 73000},
+            {"nombre": "Costeña Botella", "presentacion": "330ml x30", "precio": 62000}
+          ]
+        },
+        {
+          "nombre": "Otras Cervezas Premium",
+          "productos": [
+            {"nombre": "Club Colombia Lata", "presentacion": "330ml x24", "precio": 72000},
+            {"nombre": "Club Colombia Botella", "presentacion": "330ml x30", "precio": 90000},
+            {"nombre": "Club Colombia Litro", "presentacion": "1L x13", "precio": 66000},
+            {"nombre": "Corona Botella", "presentacion": "330ml x24", "precio": 88000},
+            {"nombre": "Coronita Botella", "presentacion": "210ml x24", "precio": 70000},
+            {"nombre": "Coronita Lata", "presentacion": "269ml x24", "precio": 68000},
+            {"nombre": "Heineken Botella", "presentacion": "330ml x24", "precio": 60000},
+            {"nombre": "Heineken Lata", "presentacion": "269ml x24", "precio": 54000},
+            {"nombre": "Heineken Lata", "presentacion": "310ml x24", "precio": 62000},
+            {"nombre": "Stella Artois Botella", "presentacion": "330ml x24", "precio": 88000},
+            {"nombre": "Stella Artois Lata", "presentacion": "330ml x24", "precio": 70000},
+            {"nombre": "Miller Botella", "presentacion": "330ml x24", "precio": 50000},
+            {"nombre": "Central Lata", "presentacion": "330ml x24", "precio": 40000},
+            {"nombre": "Cerveza Modelo", "presentacion": "x24", "precio": 160000},
+            {"nombre": "Cerveza Tecate", "presentacion": "x30", "precio": 46000},
+            {"nombre": "Redds", "presentacion": "x24", "precio": null, "stock": false},
+            {"nombre": "Budweiser Lata", "presentacion": "x24", "precio": null, "stock": false}
+          ]
+        },
+        {
+          "nombre": "Refajos y Bebidas Preparadas",
+          "productos": [
+            {"nombre": "Cola y Pola Lata", "presentacion": "269ml x24", "precio": 40000},
+            {"nombre": "Cola y Pola Lata", "presentacion": "330ml x24", "precio": null, "stock": false},
+            {"nombre": "Smirnoff Ice Botella", "presentacion": "275ml x24", "precio": 145000},
+            {"nombre": "Smirnoff Lulo Verde Lata", "presentacion": "269ml x24", "precio": 135000},
+            {"nombre": "Like Verde", "presentacion": "x24", "precio": 105000},
+            {"nombre": "Michelob Ultra Botella", "presentacion": "210ml x24", "precio": 56000},
+            {"nombre": "Michelob Ultra Lata", "presentacion": "269ml x24", "precio": 48000}
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Gaseosas y Bebidas",
+      "marcas": [
+        {
+          "nombre": "Coca-Cola",
+          "productos": [
+            {"nombre": "Coca-Cola PET Mega", "presentacion": "3L x6", "precio": 56000},
+            {"nombre": "Coca-Cola PET", "presentacion": "2.5L x8", "precio": 62000},
+            {"nombre": "Coca-Cola PET", "presentacion": "1.5L x12", "precio": 66000},
+            {"nombre": "Coca-Cola PET", "presentacion": "1L x12", "precio": 48000},
+            {"nombre": "Coca-Cola PET", "presentacion": "400ml x12", "precio": 31000},
+            {"nombre": "Coca-Cola PET", "presentacion": "350ml x30", "precio": 62000},
+            {"nombre": "Coca-Cola PET", "presentacion": "250ml x12", "precio": 21000},
+            {"nombre": "Coca-Cola Sin Azúcar PET", "presentacion": "1.5L x12", "precio": 65000},
+            {"nombre": "Coca-Cola Sin Azúcar PET", "presentacion": "400ml x12", "precio": 30000},
+            {"nombre": "Coca-Cola Sin Azúcar PET", "presentacion": "250ml x12", "precio": 15000},
+            {"nombre": "Coca-Cola Vidrio", "presentacion": "1L x12", "precio": 37000},
+            {"nombre": "Coca-Cola Mini Vidrio", "presentacion": "250ml x30", "precio": 36000},
+            {"nombre": "Coca-Cola Lata", "presentacion": "330ml x12", "precio": 38000},
+            {"nombre": "Coca-Cola Lata", "presentacion": "269ml x12", "precio": 34000}
+          ]
+        },
+        {
+          "nombre": "Línea Sabores (Quatro, Sprite, Kola, Ginger)",
+          "productos": [
+            {"nombre": "Sprite Mini Vidrio", "presentacion": "250ml x30", "precio": 25000},
+            {"nombre": "Quatro Mini Vidrio", "presentacion": "250ml x30", "precio": 25000},
+            {"nombre": "Kola Mini Vidrio", "presentacion": "250ml x30", "precio": 25000},
+            {"nombre": "Quatro PET", "presentacion": "1.5L x12", "precio": 49000},
+            {"nombre": "Kola PET", "presentacion": "1.5L x12", "precio": 49000},
+            {"nombre": "Sprite PET", "presentacion": "1.5L x12", "precio": 49000},
+            {"nombre": "Kola / Quatro / Sprite PET", "presentacion": "400ml x12", "precio": 25000},
+            {"nombre": "Kola / Quatro PET", "presentacion": "3L x6", "precio": 43000},
+            {"nombre": "Ginger PET", "presentacion": "1.5L x12", "precio": 49000},
+            {"nombre": "Ginger PET", "presentacion": "400ml x12", "precio": 25000},
+            {"nombre": "Soda PET", "presentacion": "400ml x12", "precio": 25000}
+          ]
+        },
+        {
+          "nombre": "Postobón",
+          "productos": [
+            {"nombre": "Postobón PET", "presentacion": "2.5L x12", "precio": 40000},
+            {"nombre": "Postobón PET", "presentacion": "1.75L x12", "precio": 44000},
+            {"nombre": "Postobón PET Sabores", "presentacion": "400ml x12", "precio": 26000},
+            {"nombre": "Postobón PET", "presentacion": "250ml x12", "precio": 12000},
+            {"nombre": "Postobón Econolitro", "presentacion": "1L x12", "precio": 34000},
+            {"nombre": "Pepsi PET", "presentacion": "2.5L x12", "precio": 40000},
+            {"nombre": "Bretaña PET", "presentacion": "1.5L x12", "precio": 45000},
+            {"nombre": "Bretaña Personal", "presentacion": "300ml x24", "precio": 50000}
+          ]
+        },
+        {
+          "nombre": "Big Cola",
+          "productos": [
+            {"nombre": "Big Cola Mega", "presentacion": "3.3L", "precio": 34000},
+            {"nombre": "Big Cola", "presentacion": "2.4L", "precio": 25000},
+            {"nombre": "Big Cola Sabores", "presentacion": "1.7L", "precio": 26000},
+            {"nombre": "Big Cola Litro", "presentacion": "1L x15", "precio": 34000},
+            {"nombre": "Big Cola Litro", "presentacion": "1L x9", "precio": 22000},
+            {"nombre": "Big Cola", "presentacion": "400ml", "precio": 14500}
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Jugos, Maltas e Hidratantes",
+      "marcas": [
+        {
+          "nombre": "Jugos y Té",
+          "productos": [
+            {"nombre": "Jugo Valle PET", "presentacion": "2.5L x8", "precio": 43000},
+            {"nombre": "Jugo Valle PET", "presentacion": "1.5L x12", "precio": 47000},
+            {"nombre": "Jugo Valle PET", "presentacion": "400ml x12", "precio": 20000},
+            {"nombre": "Jugo Hit", "presentacion": "600ml", "precio": 29000},
+            {"nombre": "Jugo Hit Cajita Surtido", "presentacion": "200ml", "precio": 28000},
+            {"nombre": "Cifrut", "presentacion": "1.7L", "precio": 26000},
+            {"nombre": "Cifrut", "presentacion": "400ml", "precio": 16000},
+            {"nombre": "Cifrut", "presentacion": "250ml x15", "precio": 14000},
+            {"nombre": "Jugo Pulp", "presentacion": "1.5L", "precio": 34000},
+            {"nombre": "Jugo Pulp", "presentacion": "1L", "precio": 28000},
+            {"nombre": "Jugo Pulp", "presentacion": "400ml", "precio": 26000},
+            {"nombre": "Jugo Pulp Cajita", "presentacion": "200ml", "precio": 34000}
+          ]
+        },
+        {
+          "nombre": "Maltas",
+          "productos": [
+            {"nombre": "Malta", "presentacion": "2L", "precio": 37000},
+            {"nombre": "Malta", "presentacion": "1.5L", "precio": 34000},
+            {"nombre": "Malta Litro", "presentacion": "1L", "precio": 55000},
+            {"nombre": "Malta PET", "presentacion": "330ml", "precio": 56000},
+            {"nombre": "Malta Botella", "presentacion": "330ml", "precio": 64000},
+            {"nombre": "Malta Lata", "presentacion": "330ml", "precio": 60000},
+            {"nombre": "Malta Mini Tapa Roja", "presentacion": "200ml", "precio": 47000},
+            {"nombre": "Malta Mini GO", "presentacion": "200ml x30", "precio": 43000}
+          ]
+        },
+        {
+          "nombre": "Energizantes e Hidratantes",
+          "productos": [
+            {"nombre": "Gatorade", "presentacion": "500ml x12", "precio": 39000},
+            {"nombre": "Powerade", "presentacion": "x6", "precio": 17000},
+            {"nombre": "Electrolit", "presentacion": "x12", "precio": 78000},
+            {"nombre": "Monster", "presentacion": "473ml x12", "precio": 85000},
+            {"nombre": "Speed Max Lata", "presentacion": "269ml x24", "precio": 38000},
+            {"nombre": "Sporade", "presentacion": "500ml x12", "precio": 28000},
+            {"nombre": "Hidrálay", "presentacion": "x24", "precio": 85000}
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Aguas",
+      "marcas": [
+        {
+          "nombre": "Agua Saborizada",
+          "productos": [
+            {"nombre": "Agua Sabor Manzana", "presentacion": "1.5L x12", "precio": 40000},
+            {"nombre": "Agua Sabor Manzana", "presentacion": "600ml x6", "precio": 13500},
+            {"nombre": "Agua Sabor Manzana", "presentacion": "280ml x24", "precio": 28000},
+            {"nombre": "Agua Sabor Maracuyá", "presentacion": "600ml x6", "precio": 13500},
+            {"nombre": "Agua Sabor Maracuyá", "presentacion": "280ml x24", "precio": 29000}
+          ]
+        },
+        {
+          "nombre": "Agua Natural y con Gas",
+          "productos": [
+            {"nombre": "Agua Brisa PET", "presentacion": "600ml x24", "precio": 30000},
+            {"nombre": "Agua Brisa Litro", "presentacion": "1L x6", "precio": 13000},
+            {"nombre": "Agua Manantial Vidrio", "presentacion": "300ml x12", "precio": 37000},
+            {"nombre": "Agua Manantial PET", "presentacion": "600ml x12", "precio": 31000},
+            {"nombre": "Agua Cristal con Gas PET", "presentacion": "600ml", "precio": 36000},
+            {"nombre": "Agua Cristal con Gas", "presentacion": "300ml", "precio": 18000},
+            {"nombre": "Agua Cristal PET", "presentacion": "600ml", "precio": 33000},
+            {"nombre": "Agua Cristal", "presentacion": "300ml", "precio": 15000},
+            {"nombre": "Agua Cielo Litro", "presentacion": "1L x12", "precio": 22000},
+            {"nombre": "Agua Cielo PET", "presentacion": "600ml", "precio": 25000},
+            {"nombre": "Agua Cielo Pequeña", "presentacion": "300ml x24", "precio": 14000},
+            {"nombre": "Agua Pool", "presentacion": "Unidad", "precio": 15000}
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Otras Bebidas y Vinos",
+      "marcas": [
+        {
+          "nombre": "Varios",
+          "productos": [
+            {"nombre": "JP Chenet Lata Rosa", "presentacion": "250ml x24", "precio": 230000},
+            {"nombre": "Soda Hatsu", "presentacion": "x6", "precio": 17000},
+            {"nombre": "Soda Pool", "presentacion": "Unidad", "precio": 29000},
+            {"nombre": "Agua de Coco", "presentacion": "Unidad", "precio": 22000},
+            {"nombre": "Saviloe", "presentacion": "Unidad", "precio": 55000},
+            {"nombre": "Cuates Pequeño", "presentacion": "Unidad", "precio": 105000},
+            {"nombre": "Nutiva Ufresh", "presentacion": "1.5L x12", "precio": 34000},
+            {"nombre": "Nutiva Personal", "presentacion": "x12", "precio": 13000},
+            {"nombre": "Nutiva Pequeño", "presentacion": "x15", "precio": 12000},
+            {"nombre": "Nutiva Cajita", "presentacion": "200ml", "precio": 15000}
+          ]
+        }
+      ]
+    }
+  ]
+}

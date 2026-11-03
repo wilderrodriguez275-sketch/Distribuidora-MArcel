@@ -1,0 +1,1208 @@
+[
+  {
+    "id": 1,
+    "nombre": "Cerveza Poker Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h7a/h4c/11181234567890/cerveza-poker-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Cerveza Poker Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 50000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h7b/h4d/11181234567891/cerveza-poker-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Cerveza Águila Original Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h12/h34/11181234567894/cerveza-aguila-original-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Cerveza Águila Original Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 55000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h13/h35/11181234567895/cerveza-aguila-original-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Cerveza Águila Light Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h14/h36/11181234567896/cerveza-aguila-light-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Cerveza Águila Light Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 50000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h15/h37/11181234567897/cerveza-aguila-light-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Cerveza Costeña Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 63000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h20/h42/11181234567902/cerveza-costena-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "Cerveza Costeña",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 54000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h21/h43/11181234567903/cerveza-costena-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "Cerveza Club Colombia Dorada Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 72000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h24/h46/11181234567906/cerveza-club-colombia-dorada-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 10,
+    "nombre": "Cerveza Corona Extra Botella",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 88000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h27/h49/11181234567909/cerveza-corona-extra-botella-355ml-x24.jpg"
+  },
+  {
+    "id": 11,
+    "nombre": "Cerveza Coronita Extra Botella",
+    "presentacion": "210ml x 24 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h28/h50/11181234567910/cerveza-coronita-extra-botella-210ml-x24.jpg"
+  },
+  {
+    "id": 12,
+    "nombre": "Cerveza Coronita Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 68000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h29/h51/11181234567911/cerveza-corona-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 13,
+    "nombre": "Cerveza Heineken Botella",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 60000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h30/h52/11181234567912/cerveza-heineken-botella-330ml-x24.jpg"
+  },
+  {
+    "id": 14,
+    "nombre": "Cerveza Heineken Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 54000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h31/h53/11181234567913/cerveza-heineken-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 15,
+    "nombre": "Cerveza Heineken Lata",
+    "presentacion": "310ml x 24 unidades",
+    "precio": 62000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h32/h54/11181234567914/cerveza-heineken-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 16,
+    "nombre": "Cerveza Stella Artois Botella",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 88000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h33/h55/11181234567915/cerveza-stella-artois-botella-330ml-x24.jpg"
+  },
+  {
+    "id": 17,
+    "nombre": "Cerveza Stella Artois Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h34/h56/11181234567916/cerveza-stella-artois-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 18,
+    "nombre": "Cerveza Redds",
+    "presentacion": "x 24 unidades",
+    "precio": 0,
+    "categoria": "Cervezas",
+    "estado": "Agotada",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h39/h61/11181234567921/cerveza-redds-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 19,
+    "nombre": "Cerveza Budweiser Lata",
+    "presentacion": "x 24 unidades",
+    "precio": 0,
+    "categoria": "Cervezas",
+    "estado": "Agotada",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h40/h62/11181234567922/cerveza-budweiser-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 20,
+    "nombre": "Cerveza Miller Genuine Draft Botella",
+    "presentacion": "x 24 unidades",
+    "precio": 50000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h35/h57/11181234567917/cerveza-miller-genuine-draft-botella-330ml.jpg"
+  },
+  {
+    "id": 21,
+    "nombre": "Cerveza Central Lata",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 40000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h36/h58/11181234567918/cerveza-central-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 22,
+    "nombre": "Refajo Cola y Pola",
+    "presentacion": "330ml x 24 unidades",
+    "precio": 0,
+    "categoria": "Cervezas y Refajos",
+    "estado": "Agotada",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h42/h64/11181234567924/refajo-cola-y-pola-lata-330ml-x24.jpg"
+  },
+  {
+    "id": 23,
+    "nombre": "Refajo Cola y Pola",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 40000,
+    "categoria": "Cervezas y Refajos",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h41/h63/11181234567923/refajo-cola-y-pola-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 24,
+    "nombre": "Bebida Like Verde",
+    "presentacion": "x 24 unidades",
+    "precio": 105000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h45/h67/11181234567927/bebida-like-verde-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 25,
+    "nombre": "Cóctel Smirnoff Ice Botella",
+    "presentacion": "x 24 unidades",
+    "precio": 145000,
+    "categoria": "Licores y Cócteles",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h43/h65/11181234567925/coctel-smirnoff-ice-botella-275ml-x24.jpg"
+  },
+  {
+    "id": 26,
+    "nombre": "Smirnoff Lulo Verde Lata",
+    "presentacion": "x 24 unidades",
+    "precio": 135000,
+    "categoria": "Licores y Cócteles",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h44/h66/11181234567926/smirnoff-ice-green-apple-lata-269ml.jpg"
+  },
+  {
+    "id": 27,
+    "nombre": "Cerveza Michelob Ultra Botella",
+    "presentacion": "210ml x 24 unidades",
+    "precio": 56000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h46/h68/11181234567928/cerveza-michelob-ultra-botella-210ml-x24.jpg"
+  },
+  {
+    "id": 28,
+    "nombre": "Cerveza Michelob Ultra Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 48000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h47/h69/11181234567929/cerveza-michelob-ultra-lata-269ml-x24.jpg"
+  },
+  {
+    "id": 29,
+    "nombre": "Cerveza Modelo Especial",
+    "presentacion": "x 24 unidades",
+    "precio": 160000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h37/h59/11181234567919/cerveza-modelo-especial-lata-x24.jpg"
+  },
+  {
+    "id": 30,
+    "nombre": "Cerveza Tecate",
+    "presentacion": "x 30 unidades",
+    "precio": 46000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h38/h60/11181234567920/cerveza-tecate-lata-330ml-x30.jpg"
+  },
+  {
+    "id": 31,
+    "nombre": "Cerveza Águila Retornable",
+    "presentacion": "x 30 unidades",
+    "precio": 70000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h16/h38/11181234567898/cerveza-aguila-botella-retornable-330ml.jpg"
+  },
+  {
+    "id": 32,
+    "nombre": "Cerveza Poker Retornable",
+    "presentacion": "x 30 unidades",
+    "precio": 69000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h7c/h4e/11181234567892/cerveza-poker-botella-330ml-x30.jpg"
+  },
+  {
+    "id": 33,
+    "nombre": "Cerveza Águila Light Retornable",
+    "presentacion": "x 30 unidades",
+    "precio": 72000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h17/h39/11181234567899/cerveza-aguila-light-botella-retornable-330ml.jpg"
+  },
+  {
+    "id": 34,
+    "nombre": "Cerveza Nativa",
+    "presentacion": "x 30 unidades",
+    "precio": 48000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h23/h45/11181234567905/cerveza-costena-botella-330ml.jpg"
+  },
+  {
+    "id": 35,
+    "nombre": "Cerveza Club Colombia Botella",
+    "presentacion": "x 30 unidades",
+    "precio": 90000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h25/h47/11181234567907/cerveza-club-colombia-dorada-botella-330ml.jpg"
+  },
+  {
+    "id": 36,
+    "nombre": "Cerveza Águila Litro",
+    "presentacion": "x 13 unidades",
+    "precio": 66000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h18/h40/11181234567900/cerveza-aguila-litro-1000ml.jpg"
+  },
+  {
+    "id": 37,
+    "nombre": "Cerveza Poker Litro",
+    "presentacion": "x 13 unidades",
+    "precio": 65000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h7d/h4f/1118123456793/cerveza-poker-litro-1000ml.jpg"
+  },
+  {
+    "id": 38,
+    "nombre": "Cerveza Águila Light Litro",
+    "presentacion": "x 13 unidades",
+    "precio": 66000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h19/h41/11181234567901/cerveza-aguila-light-litro-1000ml.jpg"
+  },
+  {
+    "id": 39,
+    "nombre": "Cerveza Club Colombia Litro",
+    "presentacion": "x 13 unidades",
+    "precio": 66000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h26/h48/11181234567908/cerveza-club-colombia-litro-1000ml.jpg"
+  },
+  {
+    "id": 40,
+    "nombre": "Cerveza Costeñita",
+    "presentacion": "x 38 unidades",
+    "precio": 73000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h22/h44/11181234567904/cerveza-costenita-botella-175ml.jpg"
+  },
+  {
+    "id": 41,
+    "nombre": "Cerveza Costeña",
+    "presentacion": "x 30 unidades",
+    "precio": 62000,
+    "categoria": "Cervezas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h23/h45/11181234567905/cerveza-costena-botella-330ml.jpg"
+  },
+  {
+    "id": 42,
+    "nombre": "Jugo del Valle Personal",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 20000,
+    "categoria": "Bebidas y Jugos",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h89/h11/11181234567971/jugo-del-valle-personal-400ml.jpg"
+  },
+  {
+    "id": 43,
+    "nombre": "Jugo del Valle",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 47000,
+    "categoria": "Bebidas y Jugos",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h88/h10/11181234567970/jugo-del-valle-frutas-citricas-1500ml.jpg"
+  },
+  {
+    "id": 44,
+    "nombre": "Jugo del Valle",
+    "presentacion": "2.5L x 8 unidades",
+    "precio": 43000,
+    "categoria": "Bebidas y Jugos",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h87/h09/11181234567969/jugo-del-valle-naranja-2500ml.jpg"
+  },
+  {
+    "id": 45,
+    "nombre": "Coca-Cola Original Mega",
+    "presentacion": "3L x 6 unidades",
+    "precio": 56000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h48/h70/11181234567930/gaseosa-coca-cola-original-3000ml.jpg"
+  },
+  {
+    "id": 46,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "2.5L x 8 unidades",
+    "precio": 62000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h49/h71/11181234567931/gaseosa-coca-cola-original-2500ml.jpg"
+  },
+  {
+    "id": 47,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 66000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h50/h72/11181234567932/gaseosa-coca-cola-original-1500ml.jpg"
+  },
+  {
+    "id": 48,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "1L x 12 unidades",
+    "precio": 48000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h51/h73/11181234567933/gaseosa-coca-cola-original-1000ml.jpg"
+  },
+  {
+    "id": 49,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 31000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h52/h74/11181234567934/gaseosa-coca-cola-original-400ml.jpg"
+  },
+  {
+    "id": 50,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "250ml x 12 unidades",
+    "precio": 21000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h54/h76/11181234567936/gaseosa-coca-cola-original-250ml.jpg"
+  },
+  {
+    "id": 51,
+    "nombre": "Coca-Cola Sin Azúcar",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 65000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h55/h77/11181234567937/gaseosa-coca-cola-sin-azucar-1500ml.jpg"
+  },
+  {
+    "id": 52,
+    "nombre": "Coca-Cola Sin Azúcar",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 30000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h56/h78/11181234567938/gaseosa-coca-cola-sin-azucar-400ml.jpg"
+  },
+  {
+    "id": 53,
+    "nombre": "Coca-Cola Sin Azúcar",
+    "presentacion": "250ml x 12 unidades",
+    "precio": 15000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h57/h79/11181234567939/gaseosa-coca-cola-sin-azucar-250ml.jpg"
+  },
+  {
+    "id": 54,
+    "nombre": "Coca-Cola Vidrio Litro",
+    "presentacion": "x 12 unidades",
+    "precio": 37000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h58/h80/11181234567940/gaseosa-coca-cola-vidrio-1000ml.jpg"
+  },
+  {
+    "id": 55,
+    "nombre": "Coca-Cola Mini Vidrio",
+    "presentacion": "x 30 unidades",
+    "precio": 36000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h59/h81/11181234567941/gaseosa-coca-cola-mini-vidrio-250ml.jpg"
+  },
+  {
+    "id": 56,
+    "nombre": "Sprite Mini Vidrio",
+    "presentacion": "x 30 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h62/h84/11181234567944/gaseosa-sprite-vidrio-250ml.jpg"
+  },
+  {
+    "id": 57,
+    "nombre": "Quatro Mini Vidrio",
+    "presentacion": "x 30 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h63/h85/11181234567945/gaseosa-quatro-toronja-vidrio-250ml.jpg"
+  },
+  {
+    "id": 58,
+    "nombre": "Kola Román Mini Vidrio",
+    "presentacion": "x 30 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h64/h86/11181234567946/gaseosa-kola-roman-vidrio-250ml.jpg"
+  },
+  {
+    "id": 59,
+    "nombre": "Coca-Cola Original",
+    "presentacion": "350ml x 30 unidades",
+    "precio": 62000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h53/h75/11181234567935/gaseosa-coca-cola-original-350ml.jpg"
+  },
+  {
+    "id": 60,
+    "nombre": "Coca-Cola Lata",
+    "presentacion": "330ml x 12 unidades",
+    "precio": 38000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h60/h82/11181234567942/gaseosa-coca-cola-lata-330ml.jpg"
+  },
+  {
+    "id": 61,
+    "nombre": "Coca-Cola Lata",
+    "presentacion": "269ml x 12 unidades",
+    "precio": 34000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h61/h83/11181234567943/gaseosa-coca-cola-lata-269ml.jpg"
+  },
+  {
+    "id": 62,
+    "nombre": "Quatro Toronja",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 49000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h65/h87/11181234567947/gaseosa-quatro-toronja-1500ml.jpg"
+  },
+  {
+    "id": 63,
+    "nombre": "Kola Román",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 49000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h66/h88/11181234567948/gaseosa-kola-roman-1500ml.jpg"
+  },
+  {
+    "id": 64,
+    "nombre": "Sprite Limón",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 49000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h67/h89/11181234567949/gaseosa-sprite-limon-1500ml.jpg"
+  },
+  {
+    "id": 65,
+    "nombre": "Kola, Quatro y Sprite Personal",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h68/h90/11181234567950/gaseosa-sprite-personal-400ml.jpg"
+  },
+  {
+    "id": 66,
+    "nombre": "Kola y Quatro Mega",
+    "presentacion": "3L x 6 unidades",
+    "precio": 43000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h69/h91/11181234567951/gaseosa-quatro-3000ml.jpg"
+  },
+  {
+    "id": 67,
+    "nombre": "Ginger Ale",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 49000,
+    "categoria": "Gaseosas y Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h70/h92/11181234567952/gaseosa-ginger-ale-1500ml.jpg"
+  },
+  {
+    "id": 68,
+    "nombre": "Ginger Ale Personal",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas y Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h71/h93/11181234567953/gaseosa-ginger-ale-400ml.jpg"
+  },
+  {
+    "id": 69,
+    "nombre": "Soda Personal",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 25000,
+    "categoria": "Gaseosas y Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h72/h94/11181234567954/soda-personal-400ml.jpg"
+  },
+  {
+    "id": 70,
+    "nombre": "Powerade Ion4",
+    "presentacion": "x 6 unidades",
+    "precio": 17000,
+    "categoria": "Bebidas Hidratantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h08/h30/11181234567990/bebida-hidratante-powerade-ion4-500ml.jpg"
+  },
+  {
+    "id": 71,
+    "nombre": "Agua Sabor Manzana",
+    "presentacion": "280ml x 24 unidades",
+    "precio": 28000,
+    "categoria": "Aguas Saborizadas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h16/h38/11181234567998/agua-brisa-manzana-280ml.jpg"
+  },
+  {
+    "id": 72,
+    "nombre": "Agua Sabor Manzana",
+    "presentacion": "600ml x 6 unidades",
+    "precio": 13500,
+    "categoria": "Aguas Saborizadas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h15/h37/11181234567997/agua-brisa-manzana-600ml.jpg"
+  },
+  {
+    "id": 73,
+    "nombre": "Agua Sabor Manzana",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 40000,
+    "categoria": "Aguas Saborizadas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h14/h36/11181234567996/agua-brisa-manzana-1500ml.jpg"
+  },
+  {
+    "id": 74,
+    "nombre": "Agua Sabor Maracuyá",
+    "presentacion": "280ml x 24 unidades",
+    "precio": 29000,
+    "categoria": "Aguas Saborizadas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h18/h40/11181234568000/agua-brisa-maracuya-280ml.jpg"
+  },
+  {
+    "id": 75,
+    "nombre": "Agua Sabor Maracuyá",
+    "presentacion": "600ml x 6 unidades",
+    "precio": 13500,
+    "categoria": "Aguas Saborizadas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h17/h39/11181234567999/agua-h2oh-maracuya-600ml.jpg"
+  },
+  {
+    "id": 76,
+    "nombre": "Agua Brisa Litro",
+    "presentacion": "x 6 unidades",
+    "precio": 13000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h20/h42/11181234568002/agua-brisa-sin-gas-1000ml.jpg"
+  },
+  {
+    "id": 77,
+    "nombre": "Agua Brisa Sin Gas",
+    "presentacion": "600ml x 24 unidades",
+    "precio": 30000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h19/h41/11181234568001/agua-brisa-sin-gas-600ml.jpg"
+  },
+  {
+    "id": 78,
+    "nombre": "Agua Manantial Vidrio",
+    "presentacion": "300ml x 12 unidades",
+    "precio": 37000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h21/h43/11181234568003/agua-manantial-vidrio-300ml.jpg"
+  },
+  {
+    "id": 79,
+    "nombre": "Agua Manantial PET",
+    "presentacion": "600ml x 12 unidades",
+    "precio": 31000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h22/h44/11181234568004/agua-manantial-sin-gas-600ml.jpg"
+  },
+  {
+    "id": 80,
+    "nombre": "Soda Bretaña",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 45000,
+    "categoria": "Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h79/h01/11181234567961/soda-bretana-1500ml.jpg"
+  },
+  {
+    "id": 81,
+    "nombre": "Soda Bretaña Personal",
+    "presentacion": "300ml x 24 unidades",
+    "precio": 50000,
+    "categoria": "Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h80/h02/11181234567962/soda-bretana-botella-300ml.jpg"
+  },
+  {
+    "id": 82,
+    "nombre": "Soda Hatsu",
+    "presentacion": "x 6 unidades",
+    "precio": 17000,
+    "categoria": "Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h32/h54/11181234568014/soda-hatsu-frambuesa-y-rosas-300ml-x6.jpg"
+  },
+  {
+    "id": 83,
+    "nombre": "Gatorade",
+    "presentacion": "500ml x 12 unidades",
+    "precio": 39000,
+    "categoria": "Bebidas Hidratantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h07/h29/11181234567989/bebida-hidratante-gatorade-500ml.jpg"
+  },
+  {
+    "id": 84,
+    "nombre": "Speed Max Lata",
+    "presentacion": "269ml x 24 unidades",
+    "precio": 38000,
+    "categoria": "Bebidas Energizantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h11/h33/11181234567993/bebida-energizante-speed-max-269ml.jpg"
+  },
+  {
+    "id": 85,
+    "nombre": "Gaseosa Postobón Sabores",
+    "presentacion": "1.75L x 12 unidades",
+    "precio": 44000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h74/h96/11181234567956/gaseosa-colombiana-postobon-1750ml.jpg"
+  },
+  {
+    "id": 86,
+    "nombre": "Gaseosa Postobón Sabores",
+    "presentacion": "2.5L x 12 unidades",
+    "precio": 40000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h73/h95/11181234567955/gaseosa-manzana-postobon-2500ml.jpg"
+  },
+  {
+    "id": 87,
+    "nombre": "Pepsi Cola",
+    "presentacion": "2.5L x 12 unidades",
+    "precio": 40000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h78/h00/11181234567960/gaseosa-pepsi-cola-2500ml.jpg"
+  },
+  {
+    "id": 88,
+    "nombre": "Gaseosa Postobón Personal (Colombiana, Uva, Manzana)",
+    "presentacion": "400ml x 12 unidades",
+    "precio": 26000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h75/h97/11181234567957/gaseosa-manzana-postobon-400ml.jpg"
+  },
+  {
+    "id": 89,
+    "nombre": "Gaseosa Postobón Mini",
+    "presentacion": "250ml x 12 unidades",
+    "precio": 12000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h76/h98/11181234567958/gaseosa-postobon-mini-250ml.jpg"
+  },
+  {
+    "id": 90,
+    "nombre": "Gaseosa Postobón Econolitro",
+    "presentacion": "1L x 12 unidades",
+    "precio": 34000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h77/h99/11181234567959/gaseosa-postobon-litro-1000ml.jpg"
+  },
+  {
+    "id": 91,
+    "nombre": "Jugo Hit",
+    "presentacion": "600ml",
+    "precio": 29000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h90/h12/11181234567972/refresco-jugo-hit-mora-500ml.jpg"
+  },
+  {
+    "id": 92,
+    "nombre": "Jugo Hit Cajita Surtido",
+    "presentacion": "200ml",
+    "precio": 28000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h91/h13/11181234567973/jugo-hit-cajita-surtido-200ml.jpg"
+  },
+  {
+    "id": 93,
+    "nombre": "Agua Cristal con Gas",
+    "presentacion": "600ml",
+    "precio": 36000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h23/h45/11181234568005/agua-cristal-con-gas-600ml.jpg"
+  },
+  {
+    "id": 94,
+    "nombre": "Agua Cristal con Gas",
+    "presentacion": "300ml",
+    "precio": 18000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h24/h46/11181234568006/agua-cristal-con-gas-300ml.jpg"
+  },
+  {
+    "id": 95,
+    "nombre": "Agua Cristal Sin Gas",
+    "presentacion": "600ml",
+    "precio": 33000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h25/h47/11181234568007/agua-cristal-sin-gas-600ml.jpg"
+  },
+  {
+    "id": 96,
+    "nombre": "Agua Cristal Sin Gas",
+    "presentacion": "300ml",
+    "precio": 15000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h26/h48/11181234568008/agua-cristal-sin-gas-300ml.jpg"
+  },
+  {
+    "id": 97,
+    "nombre": "Refresco Cifrut",
+    "presentacion": "1.7L",
+    "precio": 26000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h92/h14/11181234567974/refresco-cifrut-citrus-punch-1700ml.jpg"
+  },
+  {
+    "id": 98,
+    "nombre": "Refresco Cifrut Personal",
+    "presentacion": "400ml",
+    "precio": 16000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h93/h15/11181234567975/refresco-cifrut-personal-400ml.jpg"
+  },
+  {
+    "id": 99,
+    "nombre": "Refresco Cifrut Mini",
+    "presentacion": "250ml x 15 unidades",
+    "precio": 14000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h94/h16/11181234567976/refresco-cifrut-mini-250ml.jpg"
+  },
+  {
+    "id": 100,
+    "nombre": "Bebida Hidratante Sporade",
+    "presentacion": "x 12 unidades",
+    "precio": 28000,
+    "categoria": "Bebidas Hidratantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h12/h34/11181234567994/bebida-hidratante-sporade-tropical-500ml.jpg"
+  },
+  {
+    "id": 101,
+    "nombre": "Agua Cielo Sin Gas",
+    "presentacion": "600ml",
+    "precio": 25000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h28/h50/11181234568010/agua-cielo-sin-gas-600ml.jpg"
+  },
+  {
+    "id": 102,
+    "nombre": "Agua Cielo Litro",
+    "presentacion": "x 12 unidades",
+    "precio": 22000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h27/h49/11181234568009/agua-cielo-sin-gas-1000ml.jpg"
+  },
+  {
+    "id": 103,
+    "nombre": "Agua Cielo Pequeña",
+    "presentacion": "300ml x 24 unidades",
+    "precio": 14000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h29/h51/11181234568011/agua-cielo-sin-gas-300ml.jpg"
+  },
+  {
+    "id": 104,
+    "nombre": "Néctar Pulp Personal",
+    "presentacion": "400ml",
+    "precio": 26000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h97/h19/11181234567979/nectar-pulp-personal-400ml.jpg"
+  },
+  {
+    "id": 105,
+    "nombre": "Néctar Pulp Litro",
+    "presentacion": "1L",
+    "precio": 28000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h96/h18/11181234567978/nectar-pulp-mango-1000ml.jpg"
+  },
+  {
+    "id": 106,
+    "nombre": "Néctar Pulp",
+    "presentacion": "1.5L",
+    "precio": 34000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h95/h17/11181234567977/nectar-pulp-durazno-1500ml.jpg"
+  },
+  {
+    "id": 107,
+    "nombre": "Néctar Pulp Cajita",
+    "presentacion": "200ml",
+    "precio": 34000,
+    "categoria": "Jugos y Néctares",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h98/h20/11181234567980/nectar-pulp-cajita-200ml.jpg"
+  },
+  {
+    "id": 108,
+    "nombre": "Agua Pool",
+    "presentacion": "Unidad",
+    "precio": 15000,
+    "categoria": "Aguas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h30/h52/11181234568012/agua-natural-botella-personal.jpg"
+  },
+  {
+    "id": 109,
+    "nombre": "Big Cola Personal",
+    "presentacion": "400ml",
+    "precio": 14500,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h86/h08/11181234567968/gaseosa-big-cola-personal-400ml.jpg"
+  },
+  {
+    "id": 110,
+    "nombre": "Big Cola Sabores",
+    "presentacion": "1.7L",
+    "precio": 26000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h83/h05/11181234567965/gaseosa-big-cola-manzana-1700ml.jpg"
+  },
+  {
+    "id": 111,
+    "nombre": "Big Cola Litro",
+    "presentacion": "1L x 9 unidades",
+    "precio": 22000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h85/h07/11181234567967/gaseosa-big-cola-1000ml-x9.jpg"
+  },
+  {
+    "id": 112,
+    "nombre": "Big Cola Litro",
+    "presentacion": "1L x 15 unidades",
+    "precio": 34000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h84/h06/11181234567966/gaseosa-big-cola-1000ml-x15.jpg"
+  },
+  {
+    "id": 113,
+    "nombre": "Big Cola",
+    "presentacion": "2.4L",
+    "precio": 25000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h82/h04/11181234567964/gaseosa-big-cola-2400ml.jpg"
+  },
+  {
+    "id": 114,
+    "nombre": "Big Cola Mega",
+    "presentacion": "3.3L",
+    "precio": 34000,
+    "categoria": "Gaseosas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h81/h03/11181234567963/gaseosa-big-cola-mega-3300ml.jpg"
+  },
+  {
+    "id": 115,
+    "nombre": "Agua de Coco",
+    "presentacion": "Unidad",
+    "precio": 22000,
+    "categoria": "Bebidas Naturales",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h34/h56/11181234568016/agua-de-coco-natural-1000ml.jpg"
+  },
+  {
+    "id": 116,
+    "nombre": "Nutiva Cajita",
+    "presentacion": "200ml",
+    "precio": 15000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h40/h62/11181234568022/refresco-nutiva-cajita-200ml.jpg"
+  },
+  {
+    "id": 117,
+    "nombre": "Nutiva Ufresh",
+    "presentacion": "1.5L x 12 unidades",
+    "precio": 34000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h37/h59/11181234568019/refresco-nutiva-ufresh-frutas-1500ml.jpg"
+  },
+  {
+    "id": 118,
+    "nombre": "Nutiva Personal",
+    "presentacion": "x 12 unidades",
+    "precio": 13000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h38/h60/11181234568020/refresco-nutiva-personal-400ml.jpg"
+  },
+  {
+    "id": 119,
+    "nombre": "Nutiva Pequeño",
+    "presentacion": "x 15 unidades",
+    "precio": 12000,
+    "categoria": "Bebidas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h39/h61/11181234568021/refresco-nutiva-mini-250ml.jpg"
+  },
+  {
+    "id": 120,
+    "nombre": "Bebida Saviloe",
+    "presentacion": "Unidad",
+    "precio": 55000,
+    "categoria": "Bebidas Saludables",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h35/h57/11181234568017/bebida-saviloe-sabila-original.jpg"
+  },
+  {
+    "id": 121,
+    "nombre": "Cóctel Cuates Pequeño",
+    "presentacion": "Unidad",
+    "precio": 105000,
+    "categoria": "Licores y Cócteles",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h36/h58/11181234568018/coctel-cuates-tequila-limon-lata.jpg"
+  },
+  {
+    "id": 122,
+    "nombre": "Suero Hidrálay",
+    "presentacion": "x 24 unidades",
+    "precio": 85000,
+    "categoria": "Sueros e Hidratantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h13/h35/11181234567995/suero-oral-hidralay-hidratante.jpg"
+  },
+  {
+    "id": 123,
+    "nombre": "Soda Pool",
+    "presentacion": "Unidad",
+    "precio": 29000,
+    "categoria": "Sodas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h33/h55/11181234568015/soda-michelada-pool-personal.jpg"
+  },
+  {
+    "id": 124,
+    "nombre": "Suero Electrolit",
+    "presentacion": "x 12 unidades",
+    "precio": 78000,
+    "categoria": "Sueros e Hidratantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h09/h31/11181234567991/suero-hidratante-electrolit-625ml.jpg"
+  },
+  {
+    "id": 125,
+    "nombre": "Bebida Energizante Monster Energy",
+    "presentacion": "473ml x 12 unidades",
+    "precio": 85000,
+    "categoria": "Bebidas Energizantes",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h10/h32/11181234567992/bebida-energizante-monster-green-473ml.jpg"
+  },
+  {
+    "id": 126,
+    "nombre": "Vino Espumoso JP Chenet Lata Rosa",
+    "presentacion": "250ml x 24 unidades",
+    "precio": 230000,
+    "categoria": "Licores y Vinos",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h31/h53/11181234568013/vino-espumoso-jp-chenet-ice-rose-lata-250ml.jpg"
+  },
+  {
+    "id": 127,
+    "nombre": "Malta Mini Tapa Roja",
+    "presentacion": "200ml",
+    "precio": 47000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h05/h27/11181234567987/pony-malta-mini-200ml.jpg"
+  },
+  {
+    "id": 128,
+    "nombre": "Malta Mini GO",
+    "presentacion": "200ml x 30 unidades",
+    "precio": 43000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h06/h28/111812345688/malta-leona-mini-200ml-x30.jpg"
+  },
+  {
+    "id": 129,
+    "nombre": "Malta PET",
+    "presentacion": "330ml",
+    "precio": 56000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h00/h22/11181234567982/pony-malta-1500ml.jpg"
+  },
+  {
+    "id": 130,
+    "nombre": "Malta Litro",
+    "presentacion": "1L",
+    "precio": 55000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h01/h23/11181234567983/pony-malta-litro-1000ml.jpg"
+  },
+  {
+    "id": 131,
+    "nombre": "Malta Familiar",
+    "presentacion": "1.5L",
+    "precio": 34000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h00/h22/11181234567982/pony-malta-1500ml.jpg"
+  },
+  {
+    "id": 132,
+    "nombre": "Malta Familiar 2 Litros",
+    "presentacion": "2L",
+    "precio": 37000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h99/h21/11181234567981/pony-malta-2000ml.jpg"
+  },
+  {
+    "id": 133,
+    "nombre": "Malta Lata",
+    "presentacion": "330ml",
+    "precio": 60000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h04/h26/11181234567986/pony-malta-lata-330ml.jpg"
+  },
+  {
+    "id": 134,
+    "nombre": "Malta Botella de Vidrio",
+    "presentacion": "330ml",
+    "precio": 64000,
+    "categoria": "Maltas",
+    "estado": "Disponible",
+    "imagen_url": "https://www.exito.com/medias/sys_master/images/images/h03/h25/11181234567985/pony-malta-botella-vidrio-330ml.jpg"
+  }
+]

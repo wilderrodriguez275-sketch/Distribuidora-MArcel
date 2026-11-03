@@ -1,0 +1,8 @@
+{
+  "name": "Distribuida Marcel",
+  "description": "Aplicación de ventas y distribución de bebidas B2B y B2C para Distribuidora Marcel con catálogo jerárquico, carrito de compras y código base React Native (Expo).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
