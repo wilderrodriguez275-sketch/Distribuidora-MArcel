@@ -9,7 +9,7 @@ interface ProductPresentationRowProps {
   showBrandAndCategory?: boolean;
 }
 
-export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
+export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = React.memo(({
   product,
   showBrandAndCategory = false,
 }) => {
@@ -19,12 +19,12 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 px-4 py-3.5 transition-colors border-b border-gray-100 last:border-b-0 ${
+      className={`flex items-center justify-between gap-3 px-4 py-3.5 transition-colors border-b border-gray-100 dark:border-slate-700 last:border-b-0 ${
         !product.disponible
-          ? 'bg-gray-50/70 opacity-75'
+          ? 'bg-gray-50/70 dark:bg-slate-900/60 opacity-75'
           : inCart
-          ? 'bg-[#10B981]/[0.05]'
-          : 'bg-white hover:bg-gray-50/70'
+          ? 'bg-[#10B981]/[0.05] dark:bg-[#10B981]/[0.12]'
+          : 'bg-white dark:bg-slate-800 hover:bg-gray-50/70 dark:hover:bg-slate-700/50'
       }`}
     >
       {/* Left: Product Image / Fallback Icon + Clean Product Name & Presentation */}
@@ -39,16 +39,16 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
         />
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5 text-[11px] text-[#4B5563] mb-0.5 truncate">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#4B5563] dark:text-slate-400 mb-0.5 truncate">
             {product.codigoId !== undefined && (
               <>
-                <span className="font-mono-tabular font-semibold text-gray-400">
+                <span className="font-mono-tabular font-semibold text-gray-400 dark:text-slate-500">
                   #{String(product.codigoId).padStart(3, '0')}
                 </span>
                 <span aria-hidden="true">·</span>
               </>
             )}
-            <span className="font-semibold text-[#059669] truncate">
+            <span className="font-semibold text-[#059669] dark:text-emerald-400 truncate">
               {showBrandAndCategory ? product.marca : product.subcategoria}
             </span>
             {showBrandAndCategory && (
@@ -59,13 +59,13 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
             )}
           </div>
 
-          <p className="text-sm sm:text-[15px] font-bold text-[#374151] leading-snug truncate">
+          <p className="text-sm sm:text-[15px] font-bold text-[#374151] dark:text-slate-100 leading-snug truncate">
             {product.nombre}
           </p>
 
           {/* Clean unboxed metadata following Zero-Pill Discipline */}
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#4B5563] mt-0.5">
-            <span className="font-semibold text-[#374151]">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#4B5563] dark:text-slate-400 mt-0.5">
+            <span className="font-semibold text-[#374151] dark:text-slate-200">
               {product.presentacion}
             </span>
             {customerMode === 'B2B' &&
@@ -74,7 +74,7 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
               product.unidadesPorEmpaque > 1 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono-tabular text-[#059669] font-medium">
+                  <span className="font-mono-tabular text-[#059669] dark:text-emerald-400 font-medium">
                     {formatCOP(product.precioUnitarioAprox)} / und
                   </span>
                 </>
@@ -85,21 +85,21 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
           <div className="mt-1 flex items-center gap-2">
             {product.disponible ? (
               <>
-                <span className="text-[15px] font-bold font-mono-tabular text-[#059669]">
+                <span className="text-[15px] font-bold font-mono-tabular text-[#059669] dark:text-emerald-400">
                   {formatCOP(product.precio)}
                 </span>
-                <span className="text-[11px] font-medium text-[#059669] flex items-center gap-1">
+                <span className="text-[11px] font-medium text-[#059669] dark:text-emerald-400 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                   {product.estado || 'Disponible'}
                 </span>
                 {inCart && (
-                  <span className="text-xs font-mono-tabular text-[#4B5563] ml-1">
+                  <span className="text-xs font-mono-tabular text-[#4B5563] dark:text-slate-300 ml-1">
                     · Subtotal: {formatCOP((product.precio || 0) * quantity)}
                   </span>
                 )}
               </>
             ) : (
-              <span className="text-xs font-semibold text-gray-500 flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
                 {product.estado || 'Agotada'} · Sin existencias
               </span>
@@ -111,7 +111,7 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
       {/* Right: Touch-friendly Action Controls (min 44x44px hitboxes) */}
       <div className="shrink-0 flex items-center">
         {!product.disponible ? (
-          <span className="text-xs font-semibold text-gray-500 px-2.5 py-1.5 rounded-lg bg-gray-100 select-none">
+          <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-slate-700 select-none">
             {product.estado || 'Agotada'}
           </span>
         ) : !inCart ? (
@@ -125,22 +125,22 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
             <span>Agregar</span>
           </button>
         ) : (
-          <div className="flex items-center rounded-xl border-2 border-[#10B981] bg-white overflow-hidden">
+          <div className="flex items-center rounded-xl border-2 border-[#10B981] bg-white dark:bg-slate-800 overflow-hidden">
             <button
               type="button"
               onClick={() => decrementItem(product.id)}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#059669] hover:bg-[#10B981]/10 active:bg-[#10B981]/20 transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#059669] dark:text-emerald-400 hover:bg-[#10B981]/10 active:bg-[#10B981]/20 transition-colors cursor-pointer"
               aria-label={`Disminuir cantidad de ${product.nombre} ${product.presentacion}`}
             >
               <Minus className="w-4 h-4 stroke-[2.5]" />
             </button>
-            <span className="min-w-[32px] text-center font-mono-tabular text-sm font-bold text-[#374151] px-1">
+            <span className="min-w-[32px] text-center font-mono-tabular text-sm font-bold text-[#374151] dark:text-slate-100 px-1">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => incrementItem(product.id)}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#059669] hover:bg-[#10B981]/10 active:bg-[#10B981]/20 transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#059669] dark:text-emerald-400 hover:bg-[#10B981]/10 active:bg-[#10B981]/20 transition-colors cursor-pointer"
               aria-label={`Aumentar cantidad de ${product.nombre} ${product.presentacion}`}
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -150,4 +150,6 @@ export const ProductPresentationRow: React.FC<ProductPresentationRowProps> = ({
       </div>
     </div>
   );
-};
+});
+
+ProductPresentationRow.displayName = 'ProductPresentationRow';

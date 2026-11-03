@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { NormalizedProduct, formatCOP } from '../data/catalogData';
 import { useCart } from '../context/CartContext';
-import { ProductPresentationRow } from './ProductPresentationRow';
+import { VirtualizedProductList } from './VirtualizedList';
 
 interface BrandAccordionProps {
   brandName: string;
@@ -63,31 +63,31 @@ export const BrandAccordion: React.FC<BrandAccordionProps> = ({
   const availableCount = products.filter((p) => p.disponible).length;
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden transition-colors">
+    <div className="rounded-2xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden transition-colors">
       {/* Accordion Header (min 64px height for effortless mobile thumb tap) */}
       <button
         type="button"
         onClick={onToggle}
         className={`w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left transition-colors cursor-pointer ${
           isExpanded
-            ? 'bg-gray-50/90 border-b border-gray-200'
-            : 'bg-white hover:bg-gray-50/60'
+            ? 'bg-gray-50/90 dark:bg-slate-800/90 border-b border-gray-200 dark:border-slate-700'
+            : 'bg-white dark:bg-slate-800 hover:bg-gray-50/60 dark:hover:bg-slate-700/50'
         }`}
         aria-expanded={isExpanded}
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">
-            <h3 className="text-base sm:text-lg font-bold text-[#374151] truncate">
+            <h3 className="text-base sm:text-lg font-bold text-[#374151] dark:text-slate-100 truncate">
               {brandName}
             </h3>
             {brandCartCount > 0 && (
-              <span className="text-xs font-bold font-mono-tabular text-[#059669]">
+              <span className="text-xs font-bold font-mono-tabular text-[#059669] dark:text-emerald-400">
                 · {brandCartCount} en carrito
               </span>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#4B5563] mt-0.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#4B5563] dark:text-slate-400 mt-0.5">
             <span>
               {availableCount}{' '}
               {availableCount === 1 ? 'presentación' : 'presentaciones'}
@@ -98,14 +98,14 @@ export const BrandAccordion: React.FC<BrandAccordionProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs font-medium text-[#059669] hidden sm:inline">
+          <span className="text-xs font-medium text-[#059669] dark:text-emerald-400 hidden sm:inline">
             {isExpanded ? 'Ocultar tamaños' : 'Ver presentaciones'}
           </span>
           <div
             className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
               isExpanded
                 ? 'bg-[#10B981] text-white'
-                : 'bg-gray-100 text-[#374151]'
+                : 'bg-gray-100 dark:bg-slate-700 text-[#374151] dark:text-slate-200'
             }`}
           >
             {isExpanded ? (
@@ -117,13 +117,14 @@ export const BrandAccordion: React.FC<BrandAccordionProps> = ({
         </div>
       </button>
 
-      {/* Accordion Body: Ordered Presentations */}
+      {/* Accordion Body: Virtualized (Windowed) Presentations */}
       {isExpanded && (
-        <div className="divide-y divide-gray-100 bg-white">
-          {sortedProducts.map((product) => (
-            <ProductPresentationRow key={product.id} product={product} />
-          ))}
-        </div>
+        <VirtualizedProductList
+          products={sortedProducts}
+          estimatedItemHeight={98}
+          overscan={4}
+          className="divide-y divide-gray-100 dark:divide-slate-700 bg-white dark:bg-slate-800"
+        />
       )}
     </div>
   );

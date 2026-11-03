@@ -317,7 +317,10 @@ export function parsePresentationMetrics(
   return { volumenMl, unidadesPorEmpaque, tipoEmpaque };
 }
 
-const FEATURED_IDS = new Set([1, 3, 9, 10, 45, 47, 77, 83, 86, 125, 130]);
+const FEATURED_IDS = new Set([
+  1, 2, 3, 5, 9, 10, 14, 18, 22, 28, 33, 39, 45, 47, 52, 58, 64, 70, 77, 81, 83,
+  86, 92, 98, 104, 110, 116, 122, 125, 130,
+]);
 
 export function normalizeCatalog(rawDb: RawCatalogDatabase): NormalizedProduct[] {
   const result: NormalizedProduct[] = [];

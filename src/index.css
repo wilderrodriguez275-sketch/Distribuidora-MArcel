@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -11,6 +13,12 @@
     font-family: var(--font-body);
     color: #374151;
     background-color: #FFFFFF;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    color: #F1F5F9;
+    background-color: #0F172A;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -21,6 +29,58 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Global Dark Mode surface & typography harmonization while preserving Emerald/Green accents */
+html.dark .bg-white {
+  background-color: #1E293B;
+}
+
+html.dark .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.95);
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-50\/90,
+html.dark .bg-gray-50\/70,
+html.dark .bg-gray-50\/60,
+html.dark .bg-gray-50\/50,
+html.dark .bg-gray-50\/40,
+html.dark .bg-\[\#F9FAFB\] {
+  background-color: #0F172A;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #334155;
+}
+
+html.dark .border-gray-200,
+html.dark .border-gray-200\/80,
+html.dark .border-gray-200\/70,
+html.dark .border-gray-100 {
+  border-color: #334155;
+}
+
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155;
+}
+
+html.dark .text-\[\#374151\] {
+  color: #F1F5F9;
+}
+
+html.dark .text-\[\#4B5563\] {
+  color: #94A3B8;
+}
+
+html.dark .text-\[\#059669\] {
+  color: #34D399;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color-scheme: dark;
 }
 
 /* Hide scrollbars on horizontal category chips while preserving scroll */

@@ -14,6 +14,8 @@ import {
   CheckCircle2,
   AlertCircle,
   X,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { CustomerMode, useCart } from '../context/CartContext';
 
@@ -23,6 +25,8 @@ export const AuthView: React.FC = () => {
     registerAccount,
     loginWithGoogleAccount,
     loginAsDemo,
+    darkMode,
+    toggleDarkMode,
   } = useCart();
 
   const [authTab, setAuthTab] = useState<'login' | 'register'>('login');
@@ -108,8 +112,27 @@ export const AuthView: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-[#374151] flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-slate-900 text-[#374151] dark:text-slate-100 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8 transition-colors">
+      <div className="max-w-5xl w-full mx-auto flex justify-end mb-3">
+        <button
+          type="button"
+          onClick={toggleDarkMode}
+          className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-bold text-[#374151] dark:text-slate-200 flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
+        >
+          {darkMode ? (
+            <>
+              <Sun className="w-4 h-4 text-amber-400" />
+              <span>Modo Claro</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-4 h-4 text-[#059669]" />
+              <span>Modo Oscuro</span>
+            </>
+          )}
+        </button>
+      </div>
+      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-800 rounded-3xl border border-gray-200 dark:border-slate-700 shadow-sm overflow-hidden">
         {/* Left Column (5 cols): Brand Presentation & Value Proposition */}
         <div className="lg:col-span-5 bg-[#059669] text-white p-7 sm:p-10 flex flex-col justify-between">
           <div className="space-y-6">

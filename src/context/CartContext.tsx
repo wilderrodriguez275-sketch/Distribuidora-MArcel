@@ -21,6 +21,7 @@ export interface CustomerProfile {
   nombreNegocio: string;
   documentoNit: string;
   telefono: string;
+  correoElectronico?: string;
   direccion: string;
   barrioCiudad: string;
   metodoPagoPreferido:
@@ -40,10 +41,14 @@ export interface UserAccount {
   createdAt: string;
 }
 
+export type OrderStatus = 'Recibido' | 'En preparación' | 'En camino' | 'Entregado';
+
 export interface OrderRecord {
   id: string;
   fechaIso: string;
+  updatedAtIso?: string;
   modoCliente: CustomerMode;
+  estado: OrderStatus;
   items: {
     productId: string;
     nombre: string;
@@ -51,11 +56,23 @@ export interface OrderRecord {
     presentacion: string;
     precioUnitario: number;
     cantidad: number;
+    imagen?: string;
   }[];
   totalUnidades: number;
   totalValor: number;
   cliente: CustomerProfile;
   notas: string;
+}
+
+export interface OrderNotificationItem {
+  id: string;
+  orderId: string;
+  previousStatus: OrderStatus;
+  newStatus: 'En camino' | 'Entregado';
+  title: string;
+  message: string;
+  timestampIso: string;
+  read: boolean;
 }
 
 interface CartContextValue {
@@ -103,7 +120,12 @@ interface CartContextValue {
   clearCart: () => void;
   getItemQuantity: (productId: string) => number;
   createOrder: (notas?: string) => OrderRecord | null;
-  reorderFromHistory: (order: OrderRecord) => void;
+  updateOrderStatus: (orderId: string, estado: OrderStatus) => void;
+  updateOrderItemQuantity: (orderId: string, itemIdx: number, delta: number) => void;
+  removeOrderItem: (orderId: string, itemIdx: number) => void;
+  editOrderInCart: (order: OrderRecord) => void;
+  deleteOrder: (orderId: string) => void;
+  reorderFromHistory: (order: OrderRecord, mode?: 'replace' | 'merge') => void;
   buildWhatsAppMessage: (order?: OrderRecord, notas?: string) => string;
   addNewProductToCatalog: (
     categoria: string,
@@ -113,6 +135,30 @@ interface CartContextValue {
     precio: number,
     imagenUrl?: string
   ) => void;
+
+  // Push & Desktop Notifications
+  notifications: OrderNotificationItem[];
+  activeToastNotifications: OrderNotificationItem[];
+  unreadNotificationsCount: number;
+  notificationsEnabled: boolean;
+  desktopPermission: NotificationPermission | 'unsupported';
+  requestDesktopPermission: () => Promise<NotificationPermission | 'unsupported'>;
+  setNotificationsEnabled: (enabled: boolean) => void;
+  dismissToastNotification: (notificationId: string) => void;
+  markAllNotificationsAsRead: () => void;
+  clearNotificationsHistory: () => void;
+
+  // Global Dark Mode
+  darkMode: boolean;
+  toggleDarkMode: () => void;
+  setDarkMode: (dark: boolean) => void;
+
+  // High-Rotation Daily Login & 10-Min Rotation State
+  dailyRotationSession: {
+    dateKey: string;
+    sessionCount: number;
+    sessionStartedAtMs: number;
+  };
 }
 
 const DEFAULT_B2B_PROFILE: CustomerProfile = {
@@ -120,6 +166,7 @@ const DEFAULT_B2B_PROFILE: CustomerProfile = {
   nombreNegocio: 'Autoservicio y Estanco La Esquina',
   documentoNit: '901.452.890-1',
   telefono: '300 456 7890',
+  correoElectronico: 'empresa@marcel.com',
   direccion: 'Calle 45 # 18-22 Local 1',
   barrioCiudad: 'Centro',
   metodoPagoPreferido: 'Efectivo contra entrega',
@@ -131,6 +178,7 @@ const DEFAULT_B2C_PROFILE: CustomerProfile = {
   nombreNegocio: '',
   documentoNit: '1.020.458.912',
   telefono: '315 890 1234',
+  correoElectronico: 'cliente@marcel.com',
   direccion: 'Carrera 14 # 82-40 Apto 302',
   barrioCiudad: 'Chapinero',
   metodoPagoPreferido: 'Transferencia Nequi / Bancolombia',
@@ -164,10 +212,57 @@ const STORAGE_KEYS = {
   CART: 'marcel_cart_v3',
   MODE: 'marcel_customer_mode_v1',
   PROFILE: 'marcel_profile_v1',
-  ORDERS: 'marcel_orders_v1',
+  ORDERS: 'marcel_orders_v2',
   THEME: 'marcel_seasonal_theme_v1',
   CUSTOM_DB: 'marcel_custom_db_v3',
+  NOTIFICATIONS: 'marcel_order_notifications_v1',
+  NOTIFICATIONS_ENABLED: 'marcel_notifications_enabled_v1',
+  DARK_MODE: 'marcel_dark_mode_v1',
+  ROTATION_SESSION: 'marcel_daily_rotation_session_v1',
 };
+
+function getLocalDateKey(d = new Date()): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+const EDIT_WINDOW_MS = 2 * 60 * 1000; // 2 minutes in 'Recibido'
+const PREP_TO_TRANSIT_MS = 30 * 1000; // 30s in 'En preparación' before moving to 'En camino'
+const TRANSIT_TO_DELIVERED_MS = 35 * 1000; // 35s in 'En camino' before moving to 'Entregado'
+
+function playNotificationChime(status: 'En camino' | 'Entregado') {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(status === 'Entregado' ? 587.33 : 523.25, now);
+    osc1.frequency.setValueAtTime(
+      status === 'Entregado' ? 880 : 659.25,
+      now + 0.12
+    );
+
+    gain1.gain.setValueAtTime(0.001, now);
+    gain1.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+
+    osc1.connect(gain1);
+    gain1.connect(ctx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.38);
+  } catch {
+    // Ignore audio context restrictions if user hasn't interacted yet
+  }
+}
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
@@ -193,6 +288,41 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // ignore
     }
     return null;
+  });
+
+  const [dailyRotationSession, setDailyRotationSession] = useState<{
+    dateKey: string;
+    sessionCount: number;
+    sessionStartedAtMs: number;
+  }>(() => {
+    const today = getLocalDateKey();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.ROTATION_SESSION);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (
+          parsed &&
+          parsed.dateKey === today &&
+          typeof parsed.sessionCount === 'number' &&
+          typeof parsed.sessionStartedAtMs === 'number'
+        ) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    const initial = {
+      dateKey: today,
+      sessionCount: 1,
+      sessionStartedAtMs: Date.now(),
+    };
+    try {
+      localStorage.setItem(STORAGE_KEYS.ROTATION_SESSION, JSON.stringify(initial));
+    } catch {
+      // ignore
+    }
+    return initial;
   });
 
   const [catalogDb, setCatalogDb] = useState<RawCatalogDatabase>(() => {
@@ -260,6 +390,72 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
+  // Push & Desktop Notifications State
+  const [notifications, setNotifications] = useState<OrderNotificationItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.NOTIFICATIONS);
+      if (saved) return JSON.parse(saved);
+    } catch {
+      // ignore
+    }
+    return [];
+  });
+
+  const [activeToastNotifications, setActiveToastNotifications] = useState<
+    OrderNotificationItem[]
+  >([]);
+
+  const [notificationsEnabled, setNotificationsEnabledState] = useState<boolean>(
+    () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.NOTIFICATIONS_ENABLED);
+        if (saved !== null) return JSON.parse(saved);
+      } catch {
+        // ignore
+      }
+      return true;
+    }
+  );
+
+  const [desktopPermission, setDesktopPermission] = useState<
+    NotificationPermission | 'unsupported'
+  >(() => {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      return 'unsupported';
+    }
+    return window.Notification.permission;
+  });
+
+  const [darkMode, setDarkModeState] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.DARK_MODE);
+      if (saved !== null) return JSON.parse(saved);
+    } catch {
+      // ignore
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    try {
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.toggle('dark', darkMode);
+        document.body.classList.toggle('dark', darkMode);
+      }
+      localStorage.setItem(STORAGE_KEYS.DARK_MODE, JSON.stringify(darkMode));
+    } catch {
+      // ignore
+    }
+  }, [darkMode]);
+
+  const setDarkMode = (dark: boolean) => {
+    setDarkModeState(dark);
+  };
+
+  const toggleDarkMode = () => {
+    setDarkModeState((prev) => !prev);
+  };
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
@@ -268,10 +464,282 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [cart]);
 
+  const setNotificationsEnabled = (enabled: boolean) => {
+    setNotificationsEnabledState(enabled);
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.NOTIFICATIONS_ENABLED,
+        JSON.stringify(enabled)
+      );
+    } catch {
+      // ignore
+    }
+  };
+
+  const requestDesktopPermission = async (): Promise<
+    NotificationPermission | 'unsupported'
+  > => {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      setDesktopPermission('unsupported');
+      return 'unsupported';
+    }
+    try {
+      const result = await window.Notification.requestPermission();
+      setDesktopPermission(result);
+      if (result === 'granted') {
+        setNotificationsEnabled(true);
+      }
+      return result;
+    } catch {
+      return desktopPermission;
+    }
+  };
+
+  const dismissToastNotification = (notificationId: string) => {
+    setActiveToastNotifications((prev) =>
+      prev.filter((item) => item.id !== notificationId)
+    );
+    setNotifications((prev) => {
+      const updated = prev.map((n) =>
+        n.id === notificationId ? { ...n, read: true } : n
+      );
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.NOTIFICATIONS,
+          JSON.stringify(updated)
+        );
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const markAllNotificationsAsRead = () => {
+    setNotifications((prev) => {
+      const updated = prev.map((n) => ({ ...n, read: true }));
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.NOTIFICATIONS,
+          JSON.stringify(updated)
+        );
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const clearNotificationsHistory = () => {
+    setNotifications([]);
+    setActiveToastNotifications([]);
+    try {
+      localStorage.removeItem(STORAGE_KEYS.NOTIFICATIONS);
+    } catch {
+      // ignore
+    }
+  };
+
+  const emitOrderTransitionNotification = (
+    order: OrderRecord,
+    previousStatus: OrderStatus,
+    newStatus: 'En camino' | 'Entregado'
+  ) => {
+    if (!notificationsEnabled) return;
+
+    const title =
+      newStatus === 'En camino'
+        ? `🚚 ¡Pedido ${order.id} En camino!`
+        : `✅ ¡Pedido ${order.id} Entregado!`;
+
+    const message =
+      newStatus === 'En camino'
+        ? `Tu pedido pasó de "${previousStatus}" a "En camino" hacia ${order.cliente.direccion} (${order.totalUnidades} unid · ${formatCOP(order.totalValor)}).`
+        : `Tu pedido (${order.totalUnidades} unid · ${formatCOP(order.totalValor)}) pasó a "Entregado" en ${order.cliente.direccion}.`;
+
+    const newItem: OrderNotificationItem = {
+      id: `notif-${order.id}-${newStatus}-${Date.now()}`,
+      orderId: order.id,
+      previousStatus,
+      newStatus,
+      title,
+      message,
+      timestampIso: new Date().toISOString(),
+      read: false,
+    };
+
+    // 1. Save to persistent notification history
+    setNotifications((prev) => {
+      const updated = [newItem, ...prev].slice(0, 30);
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.NOTIFICATIONS,
+          JSON.stringify(updated)
+        );
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+
+    // 2. Push to floating toast queue
+    setActiveToastNotifications((prev) => [newItem, ...prev].slice(0, 4));
+
+    // Auto-dismiss floating toast after 8 seconds
+    setTimeout(() => {
+      setActiveToastNotifications((prev) =>
+        prev.filter((item) => item.id !== newItem.id)
+      );
+    }, 8000);
+
+    // 3. Play subtle audio chime
+    playNotificationChime(newStatus);
+
+    // 4. Trigger Browser Desktop Notification if granted
+    if (
+      typeof window !== 'undefined' &&
+      'Notification' in window &&
+      window.Notification.permission === 'granted'
+    ) {
+      try {
+        new window.Notification(title, {
+          body: message,
+          tag: `${order.id}-${newStatus}`,
+        });
+      } catch {
+        // Fallback already handled by in-app push toast
+      }
+    }
+  };
+
+  // Global background watcher to progress order statuses and fire push/desktop notifications
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = Date.now();
+
+      setOrderHistory((prev) => {
+        let changed = false;
+        const pendingNotifications: {
+          order: OrderRecord;
+          prevStatus: OrderStatus;
+          nextStatus: 'En camino' | 'Entregado';
+        }[] = [];
+
+        const updated = prev.map((ord) => {
+          const currentSt = ord.estado || 'Recibido';
+          const createdMs = new Date(ord.fechaIso).getTime();
+          const lastUpdatedMs = ord.updatedAtIso
+            ? new Date(ord.updatedAtIso).getTime()
+            : createdMs;
+
+          // Step 1: Recibido -> En preparación after 2 minutes
+          if (currentSt === 'Recibido' && now - createdMs >= EDIT_WINDOW_MS) {
+            changed = true;
+            return {
+              ...ord,
+              estado: 'En preparación' as OrderStatus,
+              updatedAtIso: new Date(now).toISOString(),
+            };
+          }
+
+          // Step 2: En preparación -> En camino after PREP_TO_TRANSIT_MS
+          if (
+            currentSt === 'En preparación' &&
+            now - lastUpdatedMs >= PREP_TO_TRANSIT_MS
+          ) {
+            changed = true;
+            const nextOrder: OrderRecord = {
+              ...ord,
+              estado: 'En camino',
+              updatedAtIso: new Date(now).toISOString(),
+            };
+            pendingNotifications.push({
+              order: nextOrder,
+              prevStatus: 'En preparación',
+              nextStatus: 'En camino',
+            });
+            return nextOrder;
+          }
+
+          // Step 3: En camino -> Entregado after TRANSIT_TO_DELIVERED_MS
+          if (
+            currentSt === 'En camino' &&
+            now - lastUpdatedMs >= TRANSIT_TO_DELIVERED_MS
+          ) {
+            changed = true;
+            const nextOrder: OrderRecord = {
+              ...ord,
+              estado: 'Entregado',
+              updatedAtIso: new Date(now).toISOString(),
+            };
+            pendingNotifications.push({
+              order: nextOrder,
+              prevStatus: 'En camino',
+              nextStatus: 'Entregado',
+            });
+            return nextOrder;
+          }
+
+          return ord;
+        });
+
+        if (changed) {
+          try {
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+          } catch {
+            // ignore
+          }
+          // Fire notifications outside state reducer
+          setTimeout(() => {
+            pendingNotifications.forEach((n) => {
+              emitOrderTransitionNotification(n.order, n.prevStatus, n.nextStatus);
+            });
+          }, 0);
+          return updated;
+        }
+
+        return prev;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [notificationsEnabled]);
+
+  const unreadNotificationsCount = useMemo(
+    () => notifications.filter((n) => !n.read).length,
+    [notifications]
+  );
+
   const applyAuthenticatedSession = (account: UserAccount) => {
     setCurrentUser(account);
     setCustomerModeState(account.mode);
     setCustomerProfile(account.profile);
+
+    setDailyRotationSession((prev) => {
+      const today = getLocalDateKey();
+      const nextSession =
+        prev.dateKey === today
+          ? {
+              dateKey: today,
+              sessionCount: prev.sessionCount + 1,
+              sessionStartedAtMs: Date.now(),
+            }
+          : {
+              dateKey: today,
+              sessionCount: 1,
+              sessionStartedAtMs: Date.now(),
+            };
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.ROTATION_SESSION,
+          JSON.stringify(nextSession)
+        );
+      } catch {
+        // ignore
+      }
+      return nextSession;
+    });
+
     try {
       localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(account));
       localStorage.setItem(STORAGE_KEYS.MODE, account.mode);
@@ -568,10 +1036,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const createOrder = (notas = ''): OrderRecord | null => {
     if (cartList.length === 0) return null;
 
+    const nowIso = new Date().toISOString();
     const newOrder: OrderRecord = {
       id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
-      fechaIso: new Date().toISOString(),
+      fechaIso: nowIso,
+      updatedAtIso: nowIso,
       modoCliente: customerMode,
+      estado: 'Recibido',
       items: cartList.map((item) => ({
         productId: item.product.id,
         nombre: item.product.nombre,
@@ -579,6 +1050,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         presentacion: item.product.presentacion,
         precioUnitario: item.product.precio || 0,
         cantidad: item.quantity,
+        imagen: item.product.imagen,
       })),
       totalUnidades: totalItems,
       totalValor: totalPrice,
@@ -599,18 +1071,191 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return newOrder;
   };
 
-  const reorderFromHistory = (order: OrderRecord) => {
-    const newCart: Record<string, CartItem> = {};
-    for (const savedItem of order.items) {
-      const found = products.find((p) => p.id === savedItem.productId);
-      if (found && found.disponible) {
-        newCart[found.id] = {
-          product: found,
-          quantity: savedItem.cantidad,
+  const updateOrderStatus = (orderId: string, estado: OrderStatus) => {
+    setOrderHistory((prev) => {
+      let transitionAlert: {
+        order: OrderRecord;
+        prevStatus: OrderStatus;
+        nextStatus: 'En camino' | 'Entregado';
+      } | null = null;
+
+      const updated = prev.map((ord) => {
+        if (ord.id !== orderId) return ord;
+        const prevStatus = ord.estado || 'Recibido';
+        if (prevStatus === estado) return ord;
+
+        const nextOrd: OrderRecord = {
+          ...ord,
+          estado,
+          updatedAtIso: new Date().toISOString(),
         };
+
+        if (estado === 'En camino' || estado === 'Entregado') {
+          transitionAlert = {
+            order: nextOrd,
+            prevStatus,
+            nextStatus: estado,
+          };
+        }
+
+        return nextOrd;
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      } catch {
+        // ignore
       }
-    }
-    setCart(newCart);
+
+      if (transitionAlert) {
+        const alertData = transitionAlert as {
+          order: OrderRecord;
+          prevStatus: OrderStatus;
+          nextStatus: 'En camino' | 'Entregado';
+        };
+        setTimeout(() => {
+          emitOrderTransitionNotification(
+            alertData.order,
+            alertData.prevStatus,
+            alertData.nextStatus
+          );
+        }, 0);
+      }
+
+      return updated;
+    });
+  };
+
+  const deleteOrder = (orderId: string) => {
+    setOrderHistory((prev) => {
+      const updated = prev.filter((ord) => ord.id !== orderId);
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const updateOrderItemQuantity = (
+    orderId: string,
+    itemIdx: number,
+    delta: number
+  ) => {
+    setOrderHistory((prev) => {
+      const updated = prev
+        .map((ord) => {
+          if (ord.id !== orderId) return ord;
+          const elapsedMs = Date.now() - new Date(ord.fechaIso).getTime();
+          if (elapsedMs >= EDIT_WINDOW_MS) return ord; // Locked after 2 minutes
+
+          const nextItems = ord.items
+            .map((it, idx) =>
+              idx === itemIdx ? { ...it, cantidad: it.cantidad + delta } : it
+            )
+            .filter((it) => it.cantidad > 0);
+
+          if (nextItems.length === 0) return null;
+
+          const totalUnidades = nextItems.reduce(
+            (acc, it) => acc + it.cantidad,
+            0
+          );
+          const totalValor = nextItems.reduce(
+            (acc, it) => acc + it.precioUnitario * it.cantidad,
+            0
+          );
+          return {
+            ...ord,
+            items: nextItems,
+            totalUnidades,
+            totalValor,
+          };
+        })
+        .filter((ord): ord is OrderRecord => ord !== null);
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const removeOrderItem = (orderId: string, itemIdx: number) => {
+    setOrderHistory((prev) => {
+      const updated = prev
+        .map((ord) => {
+          if (ord.id !== orderId) return ord;
+          const elapsedMs = Date.now() - new Date(ord.fechaIso).getTime();
+          if (elapsedMs >= EDIT_WINDOW_MS) return ord; // Locked after 2 minutes
+
+          const nextItems = ord.items.filter((_, idx) => idx !== itemIdx);
+          if (nextItems.length === 0) return null;
+
+          const totalUnidades = nextItems.reduce(
+            (acc, it) => acc + it.cantidad,
+            0
+          );
+          const totalValor = nextItems.reduce(
+            (acc, it) => acc + it.precioUnitario * it.cantidad,
+            0
+          );
+          return {
+            ...ord,
+            items: nextItems,
+            totalUnidades,
+            totalValor,
+          };
+        })
+        .filter((ord): ord is OrderRecord => ord !== null);
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
+  const reorderFromHistory = (
+    order: OrderRecord,
+    mode: 'replace' | 'merge' = 'replace'
+  ) => {
+    setCart((prevCart) => {
+      const nextCart: Record<string, CartItem> =
+        mode === 'merge' ? { ...prevCart } : {};
+
+      for (const savedItem of order.items) {
+        const found = products.find(
+          (p) =>
+            p.id === savedItem.productId ||
+            (p.nombre.toLowerCase() === savedItem.nombre.toLowerCase() &&
+              p.presentacion.toLowerCase() === savedItem.presentacion.toLowerCase())
+        );
+        if (found && found.disponible) {
+          const existingQty = nextCart[found.id]?.quantity || 0;
+          nextCart[found.id] = {
+            product: found,
+            quantity:
+              mode === 'merge'
+                ? existingQty + savedItem.cantidad
+                : savedItem.cantidad,
+          };
+        }
+      }
+      return nextCart;
+    });
+  };
+
+  const editOrderInCart = (order: OrderRecord) => {
+    const elapsedMs = Date.now() - new Date(order.fechaIso).getTime();
+    if (elapsedMs >= EDIT_WINDOW_MS) return;
+    reorderFromHistory(order, 'replace');
+    deleteOrder(order.id);
   };
 
   const buildWhatsAppMessage = (order?: OrderRecord, notas = ''): string => {
@@ -740,9 +1385,28 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         clearCart,
         getItemQuantity,
         createOrder,
+        updateOrderStatus,
+        updateOrderItemQuantity,
+        removeOrderItem,
+        editOrderInCart,
+        deleteOrder,
         reorderFromHistory,
         buildWhatsAppMessage,
         addNewProductToCatalog,
+        notifications,
+        activeToastNotifications,
+        unreadNotificationsCount,
+        notificationsEnabled,
+        desktopPermission,
+        requestDesktopPermission,
+        setNotificationsEnabled,
+        dismissToastNotification,
+        markAllNotificationsAsRead,
+        clearNotificationsHistory,
+        darkMode,
+        toggleDarkMode,
+        setDarkMode,
+        dailyRotationSession,
       }}
     >
       {children}
